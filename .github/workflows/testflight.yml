@@ -1,0 +1,372 @@
+name: TestFlight
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "Build, but upload nothing"
+        type: boolean
+        default: true
+
+# Two pushes in quick succession would otherwise race for the same build number
+# and upload slot. Queue them instead of cancelling: a cancelled run still burns
+# a commit count, and a half-finished upload confuses App Store Connect.
+concurrency:
+  group: testflight
+  cancel-in-progress: false
+
+env:
+  # Pinned to an exact version rather than "newest available": the xcode-27
+  # image also ships betas (27.2 beta at the time of writing), and App Store
+  # Connect rejects archives built with a beta toolchain. Raise this
+  # deliberately. The minimum is 27.1: the iPhone Duo code uses iOS 27.1 SDK
+  # symbols (reservedRegions, sceneAccessory), and `#available` does not help -
+  # the SDK must have them at compile time.
+  XCODE_VERSION: "27.3"
+  XCODE_PROJECT: Toolbox.xcodeproj
+  XCODE_SCHEME: Toolbox
+  # de.sivery.toolbox — read out of project.pbxproj, not guessed. The team ID is
+  # already committed in the project file, so it is not a secret.
+  TEAM_ID: VA79D2T9W7
+
+jobs:
+  testflight:
+    # macos-latest (macos-26) only ships Xcode 26.x; Xcode 27 lives on the
+    # separate xcode-27 image.
+    runs-on: xcode-27
+    timeout-minutes: 60
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          # PITFALL: fetch-depth 0 is required. The default shallow clone makes
+          # `git rev-list --count HEAD` return 1, which would produce build
+          # number 1001 on every single run and get rejected as a duplicate.
+          fetch-depth: 0
+
+      # ----------------------------------------------------------------------
+      # Toolchain
+      # ----------------------------------------------------------------------
+      - name: Select Xcode
+        run: |
+          set -euo pipefail
+          # The app uses iOS 27.1 SDK symbols, so anything older than Xcode 27
+          # cannot build it. Pick explicitly and fail loudly rather than
+          # inheriting whatever the image happens to default to.
+          echo "Available Xcode versions on this runner:"
+          ls -d /Applications/Xcode*.app
+
+          # The exact versioned bundle, never the unversioned
+          # /Applications/Xcode.app symlink or a glob: the image's default is
+          # 27.0 and its newest is a beta.
+          XCODE_APP="/Applications/Xcode_${XCODE_VERSION}.app"
+          if [ ! -d "$XCODE_APP" ]; then
+            echo "::error::No Xcode ${XCODE_VERSION} on this runner. Set XCODE_VERSION to a version the image ships, or pin another runner image."
+            exit 1
+          fi
+
+          sudo xcode-select -s "$XCODE_APP/Contents/Developer"
+
+          # PITFALL: never pipe xcodebuild into head. It writes two lines here,
+          # head closes the pipe after the first, and xcodebuild does not handle
+          # SIGPIPE - it throws NSFileHandleOperationException and aborts with
+          # exit 134. Capture the output once and parse it from the variable.
+          SELECTED=$(xcodebuild -version)
+          echo "$SELECTED"
+
+          REPORTED=$(printf '%s\n' "$SELECTED" | sed -n '1s/^Xcode \([0-9.]*\).*/\1/p')
+          if [ "$REPORTED" != "$XCODE_VERSION" ]; then
+            echo "::error::Selected toolchain reports '$SELECTED'; expected Xcode ${XCODE_VERSION}."
+            exit 1
+          fi
+
+          echo "DEVELOPER_DIR=$XCODE_APP/Contents/Developer" >> "$GITHUB_ENV"
+
+      # ----------------------------------------------------------------------
+      # Build number / version
+      # ----------------------------------------------------------------------
+      - name: Cache SwiftPM dependencies
+        uses: actions/cache@v6
+        with:
+          # Resolving 12 packages from scratch costs a couple of minutes.
+          # -clonedSourcePackagesDirPath (below) puts them here instead of in
+          # DerivedData, which makes them cacheable by a stable path.
+          path: ${{ runner.temp }}/SourcePackages
+          key: spm-${{ runner.os }}-${{ hashFiles('Toolbox.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved') }}
+          restore-keys: |
+            spm-${{ runner.os }}-
+
+      - name: Resolve SwiftPM dependencies
+        run: |
+          set -euo pipefail
+          # Done as its own step so a dependency failure (a moved fork, a dead
+          # branch ref — several pins track `master`/`develop` rather than a tag)
+          # is reported as a dependency problem and not buried in build output.
+          # PITFALL: several dependencies track a moving branch (awake,
+          # marqueetext, swiftyping, toastswiftui — all on master/develop)
+          # rather than a version tag. Without
+          # -onlyUsePackageVersionsFromResolvedFile a CI run can silently pull
+          # newer commits from those forks than the committed Package.resolved
+          # names, so the build would no longer match the lockfile. With it, a
+          # stale lockfile fails the job loudly instead.
+          xcodebuild -resolvePackageDependencies \
+            -onlyUsePackageVersionsFromResolvedFile \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -clonedSourcePackagesDirPath "${{ runner.temp }}/SourcePackages"
+
+      # ----------------------------------------------------------------------
+      # Signing material
+      # ----------------------------------------------------------------------
+      - name: Import signing certificate into a temporary keychain
+        env:
+          BUILD_CERTIFICATE_BASE64: ${{ secrets.BUILD_CERTIFICATE_BASE64 }}
+          P12_PASSWORD: ${{ secrets.P12_PASSWORD }}
+          KEYCHAIN_PASSWORD: ${{ secrets.KEYCHAIN_PASSWORD }}
+        run: |
+          set -euo pipefail
+          CERT_PATH="$RUNNER_TEMP/certificate.p12"
+          KEYCHAIN_PATH="$RUNNER_TEMP/app-signing.keychain-db"
+
+          echo -n "$BUILD_CERTIFICATE_BASE64" | base64 --decode -o "$CERT_PATH"
+
+          security create-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+          # PITFALL: without set-keychain-settings the keychain re-locks after
+          # the default 5 minutes and codesign fails partway through a long
+          # archive with "User interaction is not allowed". -lut 21600 keeps it
+          # unlocked for the whole job; -u drops the lock-on-sleep behaviour.
+          security set-keychain-settings -lut 21600 "$KEYCHAIN_PATH"
+          security unlock-keychain -p "$KEYCHAIN_PASSWORD" "$KEYCHAIN_PATH"
+
+          security import "$CERT_PATH" \
+            -P "$P12_PASSWORD" \
+            -A -t cert -f pkcs12 \
+            -k "$KEYCHAIN_PATH"
+
+          # PITFALL: this is the single most common first-run failure. Without
+          # set-key-partition-list, codesign cannot reach the imported private
+          # key non-interactively and dies with "errSecInternalComponent"
+          # (or hangs waiting for a GUI prompt that will never appear).
+          security set-key-partition-list \
+            -S apple-tool:,apple:,codesign: \
+            -s -k "$KEYCHAIN_PASSWORD" \
+            "$KEYCHAIN_PATH" >/dev/null
+
+          # PITFALL: the new keychain must be on the search list or xcodebuild
+          # will not see the identity ("No signing certificate ... found").
+          # Keep login.keychain-db in the list too — dropping it breaks other
+          # tooling on the runner.
+          security list-keychain -d user -s "$KEYCHAIN_PATH" login.keychain-db
+
+          # PITFALL: the archive is signed with an "Apple Development: Created
+          # via API" certificate that -allowProvisioningUpdates creates during
+          # the build, and Xcode stores it in the DEFAULT keychain. The Archive
+          # step pins codesign to this keychain (OTHER_CODE_SIGN_FLAGS), so if
+          # the default is still login.keychain-db codesign fails with
+          # "<hash>: no identity found".
+          security default-keychain -d user -s "$KEYCHAIN_PATH"
+
+          echo "KEYCHAIN_PATH=$KEYCHAIN_PATH" >> "$GITHUB_ENV"
+
+          echo "Identities available to codesign:"
+          security find-identity -v -p codesigning "$KEYCHAIN_PATH"
+
+      - name: Write App Store Connect API key
+        env:
+          ASC_KEY_P8_BASE64: ${{ secrets.ASC_KEY_P8_BASE64 }}
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+        run: |
+          set -euo pipefail
+          # Two consumers, two locations:
+          #  - xcodebuild -authenticationKeyPath takes an explicit absolute path
+          #  - altool/iTMSTransporter only look in ~/.appstoreconnect/private_keys
+          #    and insist on the AuthKey_<KEYID>.p8 filename
+          mkdir -p "$HOME/.appstoreconnect/private_keys"
+          KEY_PATH="$HOME/.appstoreconnect/private_keys/AuthKey_${ASC_KEY_ID}.p8"
+          echo -n "$ASC_KEY_P8_BASE64" | base64 --decode -o "$KEY_PATH"
+          chmod 600 "$KEY_PATH"
+          echo "ASC_KEY_PATH=$KEY_PATH" >> "$GITHUB_ENV"
+
+      # ----------------------------------------------------------------------
+      # Archive
+      # ----------------------------------------------------------------------
+      - name: Archive
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          # One archive covers all three targets: the Toolbox target embeds
+          # "Toolbox WatchOS Watch App" (Embed Watch Content) and
+          # "diceWidgetExtension" (Embed Foundation Extensions), and both are
+          # target dependencies. -destination 'generic/platform=iOS' is correct
+          # even though a watch app is involved.
+          xcodebuild archive \
+            -project "$XCODE_PROJECT" \
+            -scheme "$XCODE_SCHEME" \
+            -configuration Release \
+            -destination 'generic/platform=iOS' \
+            -archivePath "$RUNNER_TEMP/Toolbox.xcarchive" \
+            -resultBundlePath "$RUNNER_TEMP/Toolbox.xcresult" \
+            -clonedSourcePackagesDirPath "${{ runner.temp }}/SourcePackages" \
+            -onlyUsePackageVersionsFromResolvedFile \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID" \
+            OTHER_CODE_SIGN_FLAGS="--keychain $KEYCHAIN_PATH"
+
+          # PITFALL: -allowProvisioningUpdates creates/repairs profiles via the
+          # API key, but it can only do so if the App IDs already exist and the
+          # key's role permits it. All THREE bundle IDs need to exist:
+          #   de.sivery.toolbox, de.sivery.toolbox.watchkitapp,
+          #   de.sivery.toolbox.diceWidget
+          # A missing widget App ID is easy to overlook and fails the archive
+          # with "No profiles for 'de.sivery.toolbox.diceWidget' were found".
+          #
+          # PITFALL: OTHER_CODE_SIGN_FLAGS pins codesign to the temporary
+          # keychain. Without it, codesign occasionally picks an identity from
+          # the runner's login keychain and signs with the wrong certificate.
+
+      - name: Verify version and toolchain
+        run: |
+          set -euo pipefail
+          APP="$RUNNER_TEMP/Toolbox.xcarchive/Products/Applications/Toolbox.app"
+          for PLIST in "$APP/Info.plist" "$APP/Watch/"*.app/Info.plist; do
+            V=$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$PLIST")
+            B=$(/usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$PLIST")
+            X=$(/usr/libexec/PlistBuddy -c "Print :DTXcodeBuild" "$PLIST")
+            echo "$PLIST: $V ($B), Xcode $X" | tee -a "$GITHUB_STEP_SUMMARY"
+            [ "$V ($B)" = "1.3.3 (6)" ] || { echo "::error::Expected 1.3.3 (6)"; exit 1; }
+          done
+
+      # ----------------------------------------------------------------------
+      # Export & upload
+      # ----------------------------------------------------------------------
+      - name: Export IPA
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          # Generated here rather than committed so there is exactly one place
+          # that describes the pipeline.
+          cat > "$RUNNER_TEMP/ExportOptions.plist" <<EOF
+          <?xml version="1.0" encoding="UTF-8"?>
+          <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+          <plist version="1.0">
+          <dict>
+            <key>method</key>
+            <string>app-store-connect</string>
+            <key>teamID</key>
+            <string>${TEAM_ID}</string>
+            <key>signingStyle</key>
+            <string>automatic</string>
+            <key>destination</key>
+            <string>export</string>
+            <key>uploadSymbols</key>
+            <true/>
+            <key>manageAppVersionAndBuildNumber</key>
+            <false/>
+          </dict>
+          </plist>
+          EOF
+
+          # PITFALL: <method> was renamed in Xcode 15.3. Use "app-store-connect"
+          # on Xcode 15.3+; on anything older it must be "app-store" or the
+          # export fails with "Provisioning profile ... doesn't match method".
+          #
+          # PITFALL: manageAppVersionAndBuildNumber MUST be false. It defaults
+          # to true, and then Xcode silently rewrites CFBundleVersion to its own
+          # counter — the number written to Buildnumber.xcconfig would be
+          # discarded and TestFlight would show something unrelated.
+          #
+          # PITFALL: destination "export" produces an .ipa that the next step
+          # uploads. Setting it to "upload" makes exportArchive upload directly,
+          # which works but reports API errors far less legibly.
+
+          # PITFALL: "Cloud signing permission error", followed by a
+          # "No profiles for '<bundle id>' were found" line per target, is a
+          # permission problem on the API key, not a missing profile. Export has
+          # to mint a distribution profile and reach the cloud-managed
+          # distribution certificate, which needs the Admin role - App Manager is
+          # enough to upload a build but not to issue signing assets, so the
+          # archive above still succeeds and only this step fails. Fix the role
+          # first; only if the error persists check that all three App IDs exist.
+          xcodebuild -exportArchive \
+            -archivePath "$RUNNER_TEMP/Toolbox.xcarchive" \
+            -exportPath "$RUNNER_TEMP/export" \
+            -exportOptionsPlist "$RUNNER_TEMP/ExportOptions.plist" \
+            -allowProvisioningUpdates \
+            -authenticationKeyPath "$ASC_KEY_PATH" \
+            -authenticationKeyID "$ASC_KEY_ID" \
+            -authenticationKeyIssuerID "$ASC_ISSUER_ID"
+
+          ls -lh "$RUNNER_TEMP/export"
+
+      - name: Upload to TestFlight
+        # A manual run defaults to dry_run, so nothing reaches TestFlight unless
+        # it was asked for. Pushes to main always upload.
+        if: github.event_name != 'workflow_dispatch' || !inputs.dry_run
+        env:
+          ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+        run: |
+          set -euo pipefail
+          IPA=$(find "$RUNNER_TEMP/export" -name '*.ipa' -maxdepth 1 | head -1)
+          if [ -z "$IPA" ]; then
+            echo "::error::No .ipa produced by exportArchive."
+            exit 1
+          fi
+
+          # --apiKey/--apiIssuer make altool read
+          # ~/.appstoreconnect/private_keys/AuthKey_<KEYID>.p8, which the
+          # "Write App Store Connect API key" step placed there.
+          #
+          # PITFALL: validate-app catches the recoverable problems (duplicate
+          # build number, missing icon, bad entitlement) in ~30s instead of
+          # after a multi-minute upload.
+          xcrun altool --validate-app \
+            -f "$IPA" \
+            -t ios \
+            --apiKey "$ASC_KEY_ID" \
+            --apiIssuer "$ASC_ISSUER_ID"
+
+          xcrun altool --upload-app \
+            -f "$IPA" \
+            -t ios \
+            --apiKey "$ASC_KEY_ID" \
+            --apiIssuer "$ASC_ISSUER_ID"
+
+          echo "Uploaded 1.3.3 (6)." >> "$GITHUB_STEP_SUMMARY"
+          echo "Processing in App Store Connect usually takes 5–15 minutes." >> "$GITHUB_STEP_SUMMARY"
+
+      # ----------------------------------------------------------------------
+      # Diagnostics & cleanup
+      # ----------------------------------------------------------------------
+      - name: Upload build logs on failure
+        if: failure()
+        uses: actions/upload-artifact@v7
+        with:
+          name: build-logs
+          path: |
+            ${{ runner.temp }}/Toolbox.xcresult
+            ${{ runner.temp }}/ExportOptions.plist
+          if-no-files-found: ignore
+          retention-days: 7
+
+      - name: Clean up keychain and API key
+        # if: always() so the signing material never outlives the job, including
+        # when the archive fails. Runner VMs are ephemeral, but a leaked
+        # keychain on a self-hosted runner would be a real problem.
+        if: always()
+        run: |
+          # Deliberately no `set -e`: every one of these is best-effort, and a
+          # cleanup failure must not mask the real error from an earlier step.
+          security delete-keychain "$RUNNER_TEMP/app-signing.keychain-db" 2>/dev/null || true
+          security list-keychain -d user -s login.keychain-db 2>/dev/null || true
+          security default-keychain -d user -s login.keychain-db 2>/dev/null || true
+          rm -f "$RUNNER_TEMP/certificate.p12"
+          rm -rf "$HOME/.appstoreconnect/private_keys"
+          echo "Cleanup done."

@@ -1,0 +1,75 @@
+{
+  "originHash" : "87d39e74316b6591979377d4939a4b91b4ae88a48c8911c4c780e5af7f579148",
+  "pins" : [
+    {
+      "identity" : "codescanner",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/twostraws/CodeScanner",
+      "state" : {
+        "revision" : "5e886430238944c7200fc9e10dbf2d9550dba865",
+        "version" : "2.5.2"
+      }
+    },
+    {
+      "identity" : "haptica",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/efremidze/Haptica",
+      "state" : {
+        "revision" : "e03932406d2f36f10beefd31717730b2c2fa9014",
+        "version" : "3.0.3"
+      }
+    },
+    {
+      "identity" : "lan-scanner",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/siveryt/lan-scanner",
+      "state" : {
+        "revision" : "d37dfbc9fff6e51188b9d3ee2f91a0fbdfb2ac72"
+      }
+    },
+    {
+      "identity" : "romannumeralkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/kylehughes/RomanNumeralKit",
+      "state" : {
+        "revision" : "738d9ea027823f0ed592a10e4c6ecbf08636f76f",
+        "version" : "1.2.1"
+      }
+    },
+    {
+      "identity" : "swiftui-apple-watch-decimal-pad",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/ApplebaumIan/SwiftUI-Apple-Watch-Decimal-Pad.git",
+      "state" : {
+        "revision" : "9053d7c278be988e51ec4fbcfd4aa32cc24bf309",
+        "version" : "1.0.4"
+      }
+    },
+    {
+      "identity" : "swiftyping",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/samiyr/SwiftyPing.git",
+      "state" : {
+        "revision" : "05591bc0047e41e0e1d98135c6bc457192a72d39"
+      }
+    },
+    {
+      "identity" : "toastswiftui",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/huynguyencong/ToastSwiftUI.git",
+      "state" : {
+        "revision" : "19acc0985eb456373ca276e960626373bd686ffe"
+      }
+    },
+    {
+      "identity" : "whatsnewkit",
+      "kind" : "remoteSourceControl",
+      "location" : "https://github.com/SvenTiigi/WhatsNewKit.git",
+      "state" : {
+        "revision" : "6157c77e8be9b3d2310bc680681b61a8d9e290ac",
+        "version" : "2.2.1"
+      }
+    }
+  ],
+  "version" : 3
+}
