@@ -9,7 +9,7 @@ NARZĘDZIA
 • Skaner kodów kreskowych – z historią zeskanowanych kodów
 • Próbnik kolorów – z kodami HEX i RGB
 • Kalkulator BMI
-• Narzędzia sieciowe: IP-Checker, Resolver domen, Ping, LAN Scanner i Wake On Lan
+• Narzędzia sieciowe: IP-Checker, Resolver domen, Ping, LAN Scanner, Prędkość sieci i Wake On Lan
 • Lokalizacja: Współrzędne (dziesiętne, DMS i Maidenhead), Prędkość i Odległość
 • Dźwięk: Metronom i Miernik decybeli
 • Pulsująca latarka, Przewijany tekst i Instalator czcionek

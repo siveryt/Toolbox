@@ -9,7 +9,7 @@ TOOLS
 • Barcode Scanner – with a history of your scanned codes
 • Color Picker – with HEX and RGB codes
 • BMI calculator
-• Network tools: IP-Checker, Domain Resolver, Ping, LAN Scanner and Wake On Lan
+• Network tools: IP-Checker, Domain Resolver, Ping, LAN Scanner, Network Speed Test and Wake On Lan
 • Location: Coordinates (decimal, DMS and Maidenhead), Speed and Distance
 • Sound: Metronome and Decibel Meter
 • Pulsing Flashlight, Scrolling Text and Font Installer

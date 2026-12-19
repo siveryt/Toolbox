@@ -106,6 +106,12 @@
 		AAB5DC9030838E87001D2F63 /* Toolbox Blue.icon in Resources */ = {isa = PBXBuildFile; fileRef = AAB5DC8830838E87001D2F63 /* Toolbox Blue.icon */; };
 		AAB5DC9130838E87001D2F63 /* Toolbox Green.icon in Resources */ = {isa = PBXBuildFile; fileRef = AAB5DC8930838E87001D2F63 /* Toolbox Green.icon */; };
 		AAC839962F151FDD00DA8C4B /* Distance.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAC839952F151FDD00DA8C4B /* Distance.swift */; };
+		AAC1BE012F9A000000E5A1C0 /* IperfClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAC1BE002F9A000000E5A1C0 /* IperfClient.swift */; };
+		AAC1BE032F9A000000E5A1C0 /* IperfServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAC1BE022F9A000000E5A1C0 /* IperfServer.swift */; };
+		AAC1BE052F9A000000E5A1C0 /* IperfSession.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAC1BE042F9A000000E5A1C0 /* IperfSession.swift */; };
+		AAC1BE072F9A000000E5A1C0 /* IperfSocket.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAC1BE062F9A000000E5A1C0 /* IperfSocket.swift */; };
+		AAC1BE092F9A000000E5A1C0 /* NetworkSpeedTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAC1BE082F9A000000E5A1C0 /* NetworkSpeedTest.swift */; };
+		AAC1BE0B2F9A000000E5A1C0 /* NetworkSpeedTestModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAC1BE0A2F9A000000E5A1C0 /* NetworkSpeedTestModel.swift */; };
 		AAC8399E2F151FDD00DA8C4B /* FullscreenCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAC8399D2F151FDD00DA8C4B /* FullscreenCamera.swift */; };
 		B1B7DA0A2F2A000100C0FFEE /* BirthdayBuddy.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1B7DA0B2F2A000100C0FFEE /* BirthdayBuddy.swift */; };
 		AD9928A2C0E9F932E1DB0392 /* ScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF94783760E8135AD10602D5 /* ScreenshotTests.swift */; };
@@ -261,6 +267,12 @@
 		AAB5DCA630838E87001D2F63 /* Toolbox White.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = "Toolbox White.icon"; sourceTree = "<group>"; };
 		AAB5DCA430838E87001D2F63 /* Toolbox Orange.icon */ = {isa = PBXFileReference; lastKnownFileType = folder.iconcomposer.icon; path = "Toolbox Orange.icon"; sourceTree = "<group>"; };
 		AAC839952F151FDD00DA8C4B /* Distance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Distance.swift; sourceTree = "<group>"; };
+		AAC1BE002F9A000000E5A1C0 /* IperfClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IperfClient.swift; sourceTree = "<group>"; };
+		AAC1BE022F9A000000E5A1C0 /* IperfServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IperfServer.swift; sourceTree = "<group>"; };
+		AAC1BE042F9A000000E5A1C0 /* IperfSession.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IperfSession.swift; sourceTree = "<group>"; };
+		AAC1BE062F9A000000E5A1C0 /* IperfSocket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IperfSocket.swift; sourceTree = "<group>"; };
+		AAC1BE082F9A000000E5A1C0 /* NetworkSpeedTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkSpeedTest.swift; sourceTree = "<group>"; };
+		AAC1BE0A2F9A000000E5A1C0 /* NetworkSpeedTestModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkSpeedTestModel.swift; sourceTree = "<group>"; };
 		AAC8399D2F151FDD00DA8C4B /* FullscreenCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullscreenCamera.swift; sourceTree = "<group>"; };
 		B1B7DA0B2F2A000100C0FFEE /* BirthdayBuddy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BirthdayBuddy.swift; sourceTree = "<group>"; };
 		B06FC4129E5EF7B6BCD3958E /* ToolboxWatchUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ToolboxWatchUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -536,6 +548,7 @@
 				5E1DB0F32C02275000D59AAD /* Metronome.swift */,
 				5E1644F12C03754800EEDFFD /* tick.wav */,
 				5E1DB0F52C022AF800D59AAD /* tock.wav */,
+				AAC1BEF02F9A000000E5A1C0 /* Network Speed Test */,
 				5E5C62072916654F004F44CC /* Ping.swift */,
 				5E7A0C022F0A000100A1B2C3 /* Traceroute.swift */,
 				5EF0DD1E2BE2196700F46B5C /* PulsingFlashlight.swift */,
@@ -557,6 +570,19 @@
 				5EE3E0552BEEB022001CC33A /* MainscreenMove.swift */,
 			);
 			path = Tips;
+			sourceTree = "<group>";
+		};
+		AAC1BEF02F9A000000E5A1C0 /* Network Speed Test */ = {
+			isa = PBXGroup;
+			children = (
+				AAC1BE002F9A000000E5A1C0 /* IperfClient.swift */,
+				AAC1BE022F9A000000E5A1C0 /* IperfServer.swift */,
+				AAC1BE042F9A000000E5A1C0 /* IperfSession.swift */,
+				AAC1BE062F9A000000E5A1C0 /* IperfSocket.swift */,
+				AAC1BE082F9A000000E5A1C0 /* NetworkSpeedTest.swift */,
+				AAC1BE0A2F9A000000E5A1C0 /* NetworkSpeedTestModel.swift */,
+			);
+			path = "Network Speed Test";
 			sourceTree = "<group>";
 		};
 		5EE65DE82A85727F0061120B /* Barcode Scanner */ = {
@@ -947,6 +973,12 @@
 				B1B7DA0D2F2A000100C0FFEE /* Birthdays.swift in Sources */,
 				AAC839962F151FDD00DA8C4B /* Distance.swift in Sources */,
 				AAC8399E2F151FDD00DA8C4B /* FullscreenCamera.swift in Sources */,
+				AAC1BE012F9A000000E5A1C0 /* IperfClient.swift in Sources */,
+				AAC1BE032F9A000000E5A1C0 /* IperfServer.swift in Sources */,
+				AAC1BE052F9A000000E5A1C0 /* IperfSession.swift in Sources */,
+				AAC1BE072F9A000000E5A1C0 /* IperfSocket.swift in Sources */,
+				AAC1BE092F9A000000E5A1C0 /* NetworkSpeedTest.swift in Sources */,
+				AAC1BE0B2F9A000000E5A1C0 /* NetworkSpeedTestModel.swift in Sources */,
 				B1B7DA0A2F2A000100C0FFEE /* BirthdayBuddy.swift in Sources */,
 				5EF8C35F2A88665D0089BCA3 /* LAN Scanner.swift in Sources */,
 				5E878B722916CD4F0038A5E3 /* InfoView.swift in Sources */,
@@ -1285,7 +1317,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Toolbox needs access to the camera to read barcodes, to show the camera full screen and on a connected display, and to show scrolling text on the back display.";
 				INFOPLIST_KEY_NSContactsUsageDescription = "Toolbox reads the birthdays in your contacts to show them in Birthday Buddy and remind you of them";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Toolbox needs access to your local network for the LAN Scanner, Ping and Wake On Lan";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Toolbox needs access to your local network for the LAN Scanner, Ping, Wake On Lan and Network Speed Test";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Toolbox uses your location to calculate your GPS coordinates and speed";
 				INFOPLIST_KEY_NSLocationAlwaysUsageDescription = "Toolbox uses your location to calculate your GPS coordinates and speed";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Toolbox uses your location to calculate your GPS coordinates and speed";
@@ -1330,7 +1362,7 @@
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Toolbox needs access to the camera to read barcodes, to show the camera full screen and on a connected display, and to show scrolling text on the back display.";
 				INFOPLIST_KEY_NSContactsUsageDescription = "Toolbox reads the birthdays in your contacts to show them in Birthday Buddy and remind you of them";
-				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Toolbox needs access to your local network for the LAN Scanner, Ping and Wake On Lan";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Toolbox needs access to your local network for the LAN Scanner, Ping, Wake On Lan and Network Speed Test";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Toolbox uses your location to calculate your GPS coordinates and speed";
 				INFOPLIST_KEY_NSLocationAlwaysUsageDescription = "Toolbox uses your location to calculate your GPS coordinates and speed";
 				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Toolbox uses your location to calculate your GPS coordinates and speed";

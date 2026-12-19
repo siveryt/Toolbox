@@ -9,7 +9,7 @@ VERKTYG
 • Streckkodsläsare – med en historik över dina skannade koder
 • Färgväljare – med HEX- och RGB-koder
 • BMI-räknare
-• Nätverksverktyg: IP-kontroll, Domänuppslag, Ping, LAN-skanner och Wake On Lan
+• Nätverksverktyg: IP-kontroll, Domänuppslag, Ping, LAN-skanner, Nätverkshastighet och Wake On Lan
 • Plats: Koordinater (decimal, DMS och Maidenhead), Hastighet och Avstånd
 • Ljud: Metronom och Decibelmätare
 • Blinkande ficklampa, Rullande text och Typsnittsinstallerare

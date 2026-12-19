@@ -159,6 +159,14 @@ extension App: WhatsNewCollectionProvider {
                 ),
                 .init(
                     image: .init(
+                        systemName: "arrow.up.arrow.down",
+                        foregroundColor: .accentColor
+                    ),
+                    title: .init(stringLiteral: NSLocalizedString("Network Speed Test", comment: "WhatsNewKit item")),
+                    subtitle: .init(stringLiteral: NSLocalizedString("Measure your network and internet speed, compatible with iperf3", comment: "WhatsNewKit item"))
+                ),
+                .init(
+                    image: .init(
                         systemName: "camera.viewfinder",
                         foregroundColor: .accentColor
                     ),
