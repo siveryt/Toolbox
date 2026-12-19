@@ -15,6 +15,7 @@ import SwiftData
 @main
 struct App {
     @StateObject private var sbDataController = SBDataController()
+    @Environment(\.scenePhase) private var scenePhase
     
     /// Set by "Delete Data": TipKit's datastore can only be reset before `Tips.configure`.
     static let resetTipsOnLaunchKey = "resetTipsOnLaunch"
@@ -29,6 +30,7 @@ struct App {
             .displayFrequency(.immediate),
             .datastoreLocation(.applicationDefault)
         ])
+        ToolboxShortcuts.updateAppShortcutParameters()
     }
     
 }
@@ -53,11 +55,13 @@ extension App: SwiftUI.App {
                 )
                 .environmentObject(SelectedItemIndex())
                 .task { IconNames.migrateRemovedIcon() }
+                // iOS only keeps the soonest 64 reminders, so Birthday Buddy schedules the next ones whenever the app opens.
+                .onChange(of: scenePhase, initial: true) { _, phase in
+                    if phase == .active { Task { await BirthdayReminders.reschedule() } }
+                }
 
-                .modelContainer(for: [
-                                    WOLDevice.self,
-                                ],
-                                isAutosaveEnabled: true)
+                // Shared with the App Intents, so a device woken by Siri updates the list right away
+                .modelContainer(WOLDevice.container)
 
         }
     }
@@ -111,7 +115,15 @@ extension App: WhatsNewCollectionProvider {
                         foregroundColor: .accentColor
                     ),
                     title: .init(stringLiteral: NSLocalizedString("Decibel Meter", comment: "WhatsNewKit item")),
-                    subtitle: .init(stringLiteral: NSLocalizedString("Measure sound levels to monitor noise", comment: "WhatsNewKit item"))
+                    subtitle: .init(stringLiteral: NSLocalizedString("Measure sound levels in dB(A) and see their frequencies in a spectrogram", comment: "WhatsNewKit item"))
+                ),
+                .init(
+                    image: .init(
+                        systemName: "eyedropper",
+                        foregroundColor: .accentColor
+                    ),
+                    title: .init(stringLiteral: NSLocalizedString("Color Picker", comment: "Menu item")),
+                    subtitle: .init(stringLiteral: NSLocalizedString("Pick colors from photos, type in color codes and check the contrast", comment: "WhatsNewKit item"))
                 ),
                 .init(
                     image: .init(
@@ -143,7 +155,7 @@ extension App: WhatsNewCollectionProvider {
                         foregroundColor: .accentColor
                     ),
                     title: .init(stringLiteral: NSLocalizedString("Wake On Lan", comment: "WhatsNewKit item")),
-                    subtitle: .init(stringLiteral: NSLocalizedString("Remotely power on your devices", comment: "WhatsNewKit item"))
+                    subtitle: .init(stringLiteral: NSLocalizedString("Remotely power on your devices, also with Siri and Shortcuts", comment: "WhatsNewKit item"))
                 ),
                 .init(
                     image: .init(
@@ -160,6 +172,30 @@ extension App: WhatsNewCollectionProvider {
                     ),
                     title: .init(stringLiteral: NSLocalizedString("Fullscreen Camera", comment: "WhatsNewKit item")),
                     subtitle: .init(stringLiteral: NSLocalizedString("Show the camera full screen on a TV or projector, freeze or mute the picture", comment: "WhatsNewKit item"))
+                ),
+                .init(
+                    image: .init(
+                        systemName: "gift",
+                        foregroundColor: .accentColor
+                    ),
+                    title: .init(stringLiteral: NSLocalizedString("Birthday Buddy", comment: "WhatsNewKit item")),
+                    subtitle: .init(stringLiteral: NSLocalizedString("See your contacts' birthdays, get a reminder days before and add a widget", comment: "WhatsNewKit item"))
+                ),
+                .init(
+                    image: .init(
+                        systemName: "network",
+                        foregroundColor: .accentColor
+                    ),
+                    title: .init(stringLiteral: NSLocalizedString("Domain Resolver", comment: "WhatsNewKit item")),
+                    subtitle: .init(stringLiteral: NSLocalizedString("See mail servers, name servers and more DNS records, ask the DNS server of your choice", comment: "WhatsNewKit item"))
+                ),
+                .init(
+                    image: .init(
+                        systemName: "bolt.horizontal",
+                        foregroundColor: .accentColor
+                    ),
+                    title: .init(stringLiteral: NSLocalizedString("Ping & Traceroute", comment: "WhatsNewKit item")),
+                    subtitle: .init(stringLiteral: NSLocalizedString("See response times at a glance and trace the route to any host", comment: "WhatsNewKit item"))
                 ),
                 .init(
                     image: .init(

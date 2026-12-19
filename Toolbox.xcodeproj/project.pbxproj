@@ -33,17 +33,21 @@
 		5E4BA9372A8955D00039D341 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E4BA9362A8955D00039D341 /* ContentView.swift */; };
 		5E528A9027E2379F00B2AE01 /* Haptica in Frameworks */ = {isa = PBXBuildFile; productRef = 5E528A8F27E2379F00B2AE01 /* Haptica */; };
 		5E5C62082916654F004F44CC /* Ping.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E5C62072916654F004F44CC /* Ping.swift */; };
+		5E7A0C012F0A000100A1B2C3 /* Traceroute.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E7A0C022F0A000100A1B2C3 /* Traceroute.swift */; };
 		5E5C620B29166566004F44CC /* SwiftyPing in Frameworks */ = {isa = PBXBuildFile; productRef = 5E5C620A29166566004F44CC /* SwiftyPing */; };
 		5E74426829B10F8B00F43CB4 /* Barcode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E74426729B10F8B00F43CB4 /* Barcode.swift */; };
 		5E74427229B3787D00F43CB4 /* Controller.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E74427129B3787D00F43CB4 /* Controller.swift */; };
 		5E878B692916B0190038A5E3 /* Location helper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E878B682916B0190038A5E3 /* Location helper.swift */; };
 		5E878B6B2916B6B60038A5E3 /* Speed.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E878B6A2916B6B60038A5E3 /* Speed.swift */; };
 		5E878B702916CCFD0038A5E3 /* Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E878B6F2916CCFD0038A5E3 /* Extensions.swift */; };
+		B1B7DA0D2F2A000100C0FFEE /* Birthdays.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1B7DA0C2F2A000100C0FFEE /* Birthdays.swift */; };
+		B1B7DA0E2F2A000100C0FFEE /* Birthdays.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1B7DA0C2F2A000100C0FFEE /* Birthdays.swift */; };
+		B1B7DA102F2A000100C0FFEE /* BirthdayWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1B7DA0F2F2A000100C0FFEE /* BirthdayWidget.swift */; };
 		5E878B722916CD4F0038A5E3 /* InfoView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E878B712916CD4F0038A5E3 /* InfoView.swift */; };
 		AAB5DCAB30838E87001D2F63 /* PermissionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAB5DCAA30838E87001D2F63 /* PermissionsView.swift */; };
-		5E98DE662BFC9A7F00B459A8 /* MarqueeText in Frameworks */ = {isa = PBXBuildFile; productRef = 5E98DE652BFC9A7F00B459A8 /* MarqueeText */; };
-		5E98DE692BFC9AA900B459A8 /* MarqueeText in Frameworks */ = {isa = PBXBuildFile; productRef = 5E98DE682BFC9AA900B459A8 /* MarqueeText */; };
 		5E98DE6B2BFC9BE600B459A8 /* Wake On Lan.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E98DE6A2BFC9BE600B459A8 /* Wake On Lan.swift */; };
+		AAC0FFEE000000000000A002 /* Wake On Lan Intents.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAC0FFEE000000000000A001 /* Wake On Lan Intents.swift */; };
+		AAC0FFEE000000000000A004 /* AppShortcuts.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AAC0FFEE000000000000A003 /* AppShortcuts.xcstrings */; };
 		5E98DE6F2BFC9CED00B459A8 /* WOL.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E98DE6E2BFC9CED00B459A8 /* WOL.swift */; };
 		5E9ABFCD2B9CB840005448FB /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5E9ABFCC2B9CB840005448FB /* WidgetKit.framework */; };
 		5E9ABFCF2B9CB840005448FB /* SwiftUI.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 5E9ABFCE2B9CB840005448FB /* SwiftUI.framework */; };
@@ -109,6 +113,7 @@
 		AAC1BE092F9A000000E5A1C0 /* NetworkSpeedTest.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAC1BE082F9A000000E5A1C0 /* NetworkSpeedTest.swift */; };
 		AAC1BE0B2F9A000000E5A1C0 /* NetworkSpeedTestModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAC1BE0A2F9A000000E5A1C0 /* NetworkSpeedTestModel.swift */; };
 		AAC8399E2F151FDD00DA8C4B /* FullscreenCamera.swift in Sources */ = {isa = PBXBuildFile; fileRef = AAC8399D2F151FDD00DA8C4B /* FullscreenCamera.swift */; };
+		B1B7DA0A2F2A000100C0FFEE /* BirthdayBuddy.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1B7DA0B2F2A000100C0FFEE /* BirthdayBuddy.swift */; };
 		AD9928A2C0E9F932E1DB0392 /* ScreenshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FF94783760E8135AD10602D5 /* ScreenshotTests.swift */; };
 /* End PBXBuildFile section */
 
@@ -191,6 +196,7 @@
 		5E47B19A27F1F3F4008FD3C0 /* Counter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Counter.swift; sourceTree = "<group>"; };
 		5E4BA9362A8955D00039D341 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		5E5C62072916654F004F44CC /* Ping.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Ping.swift; sourceTree = "<group>"; };
+		5E7A0C022F0A000100A1B2C3 /* Traceroute.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Traceroute.swift; sourceTree = "<group>"; };
 		5E5C620E291681C1004F44CC /* appstore.svg */ = {isa = PBXFileReference; lastKnownFileType = text; path = appstore.svg; sourceTree = "<group>"; };
 		5E74426729B10F8B00F43CB4 /* Barcode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Barcode.swift; sourceTree = "<group>"; };
 		5E74427129B3787D00F43CB4 /* Controller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Controller.swift; sourceTree = "<group>"; };
@@ -200,12 +206,16 @@
 		5E878B712916CD4F0038A5E3 /* InfoView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoView.swift; sourceTree = "<group>"; };
 		AAB5DCAA30838E87001D2F63 /* PermissionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionsView.swift; sourceTree = "<group>"; };
 		5E98DE6A2BFC9BE600B459A8 /* Wake On Lan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Wake On Lan.swift"; sourceTree = "<group>"; };
+		AAC0FFEE000000000000A001 /* Wake On Lan Intents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Wake On Lan Intents.swift"; sourceTree = "<group>"; };
+		AAC0FFEE000000000000A003 /* AppShortcuts.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = AppShortcuts.xcstrings; sourceTree = "<group>"; };
 		5E98DE6E2BFC9CED00B459A8 /* WOL.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WOL.swift; sourceTree = "<group>"; };
 		5E9ABFCB2B9CB840005448FB /* diceWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = diceWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
 		5E9ABFCC2B9CB840005448FB /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
 		5E9ABFCE2B9CB840005448FB /* SwiftUI.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = SwiftUI.framework; path = System/Library/Frameworks/SwiftUI.framework; sourceTree = SDKROOT; };
 		5E9ABFD12B9CB840005448FB /* diceWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = diceWidgetBundle.swift; sourceTree = "<group>"; };
 		5E9ABFD32B9CB840005448FB /* diceWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = diceWidget.swift; sourceTree = "<group>"; };
+		B1B7DA0C2F2A000100C0FFEE /* Birthdays.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Birthdays.swift; sourceTree = "<group>"; };
+		B1B7DA0F2F2A000100C0FFEE /* BirthdayWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BirthdayWidget.swift; sourceTree = "<group>"; };
 		5E9ABFD72B9CB843005448FB /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		5E9ABFD92B9CB843005448FB /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		5E9ABFE72B9CEFD4005448FB /* Faces.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Faces.swift; sourceTree = "<group>"; };
@@ -264,6 +274,7 @@
 		AAC1BE082F9A000000E5A1C0 /* NetworkSpeedTest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkSpeedTest.swift; sourceTree = "<group>"; };
 		AAC1BE0A2F9A000000E5A1C0 /* NetworkSpeedTestModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NetworkSpeedTestModel.swift; sourceTree = "<group>"; };
 		AAC8399D2F151FDD00DA8C4B /* FullscreenCamera.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FullscreenCamera.swift; sourceTree = "<group>"; };
+		B1B7DA0B2F2A000100C0FFEE /* BirthdayBuddy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BirthdayBuddy.swift; sourceTree = "<group>"; };
 		B06FC4129E5EF7B6BCD3958E /* ToolboxWatchUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = ToolboxWatchUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		E8224FC5099A1DFBEDF0B95A /* WatchScreenshotTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WatchScreenshotTests.swift; sourceTree = "<group>"; };
 		FF94783760E8135AD10602D5 /* ScreenshotTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ScreenshotTests.swift; sourceTree = "<group>"; };
@@ -284,12 +295,10 @@
 			buildActionMask = 2147483647;
 			files = (
 				5E135E472BE27E01000FD246 /* Swifter in Frameworks */,
-				5E98DE692BFC9AA900B459A8 /* MarqueeText in Frameworks */,
 				5E020C5327EA2A59009871F9 /* RomanNumeralKit in Frameworks */,
 				5EEC4BE22D2F1D6D0061B6E2 /* LanScanner in Frameworks */,
 				5E528A9027E2379F00B2AE01 /* Haptica in Frameworks */,
 				5E26D15D2A86C84F0010D51C /* CodeScanner in Frameworks */,
-				5E98DE662BFC9A7F00B459A8 /* MarqueeText in Frameworks */,
 				5E35DBE72917C62500D2FC8A /* WhatsNewKit in Frameworks */,
 				5E5C620B29166566004F44CC /* SwiftyPing in Frameworks */,
 				5EF0DD1B2BE2133E00F46B5C /* AsyncDNSResolver in Frameworks */,
@@ -417,6 +426,7 @@
 			children = (
 				5E878B682916B0190038A5E3 /* Location helper.swift */,
 				5E878B6F2916CCFD0038A5E3 /* Extensions.swift */,
+				B1B7DA0C2F2A000100C0FFEE /* Birthdays.swift */,
 			);
 			path = Helper;
 			sourceTree = "<group>";
@@ -436,6 +446,7 @@
 				5E9ABFE82B9CEFD4005448FB /* FaceCountAppEnum.swift */,
 				5E9ABFD12B9CB840005448FB /* diceWidgetBundle.swift */,
 				5E9ABFD32B9CB840005448FB /* diceWidget.swift */,
+				B1B7DA0F2F2A000100C0FFEE /* BirthdayWidget.swift */,
 				5E9ABFD72B9CB843005448FB /* Assets.xcassets */,
 				5E9ABFD92B9CB843005448FB /* Info.plist */,
 				5E9ABFEB2B9CF8B0005448FB /* TapIntent.swift */,
@@ -493,6 +504,7 @@
 				5EC7B22227D7978200699FD3 /* Assets.xcassets */,
 				5EC7B22427D7978200699FD3 /* Preview Content */,
 				5EEA47EB2CB1426800E8CB60 /* InfoPlist.xcstrings */,
+				AAC0FFEE000000000000A003 /* AppShortcuts.xcstrings */,
 				AA70000000000000000000F0 /* PrivacyInfo.xcprivacy */,
 			);
 			path = Toolbox;
@@ -529,6 +541,7 @@
 				5ED81C4B27E372E700FC42E8 /* DomainResolver.swift */,
 				5E135E432BE27159000FD246 /* FontInstall.swift */,
 				AAC8399D2F151FDD00DA8C4B /* FullscreenCamera.swift */,
+				B1B7DA0B2F2A000100C0FFEE /* BirthdayBuddy.swift */,
 				5ED3943A28BD139D00798FFE /* ipChecker.swift */,
 				5EF8C35E2A88665D0089BCA3 /* LAN Scanner.swift */,
 				5EDFF1E527E76D34005BBA3C /* LiveClock.swift */,
@@ -537,6 +550,7 @@
 				5E1DB0F52C022AF800D59AAD /* tock.wav */,
 				AAC1BEF02F9A000000E5A1C0 /* Network Speed Test */,
 				5E5C62072916654F004F44CC /* Ping.swift */,
+				5E7A0C022F0A000100A1B2C3 /* Traceroute.swift */,
 				5EF0DD1E2BE2196700F46B5C /* PulsingFlashlight.swift */,
 				5EB7897627F9CCA900F07140 /* QRGenerator.swift */,
 				5EF8C35C2A8859AC0089BCA3 /* Random Letter.swift */,
@@ -545,6 +559,7 @@
 				5E30EA682BFA855200070117 /* Scrolling Text.swift */,
 				5E878B6A2916B6B60038A5E3 /* Speed.swift */,
 				5E98DE6A2BFC9BE600B459A8 /* Wake On Lan.swift */,
+				AAC0FFEE000000000000A001 /* Wake On Lan Intents.swift */,
 			);
 			path = Functions;
 			sourceTree = "<group>";
@@ -667,8 +682,6 @@
 				5E26D15C2A86C84F0010D51C /* CodeScanner */,
 				5EF0DD1A2BE2133E00F46B5C /* AsyncDNSResolver */,
 				5E135E462BE27E01000FD246 /* Swifter */,
-				5E98DE652BFC9A7F00B459A8 /* MarqueeText */,
-				5E98DE682BFC9AA900B459A8 /* MarqueeText */,
 				5EEC4BE12D2F1D6D0061B6E2 /* LanScanner */,
 			);
 			productName = Toolbox;
@@ -785,7 +798,6 @@
 				5E26D15B2A86C84F0010D51C /* XCRemoteSwiftPackageReference "CodeScanner" */,
 				5EF0DD192BE2133E00F46B5C /* XCRemoteSwiftPackageReference "swift-async-dns-resolver" */,
 				5E135E452BE27E01000FD246 /* XCRemoteSwiftPackageReference "swifter" */,
-				5E98DE672BFC9AA900B459A8 /* XCRemoteSwiftPackageReference "MarqueeText" */,
 			);
 			productRefGroup = 5EC7B21C27D7978100699FD3 /* Products */;
 			projectDirPath = "";
@@ -824,6 +836,7 @@
 			files = (
 				AA70000000000000000000F1 /* PrivacyInfo.xcprivacy in Resources */,
 				5EEA47EC2CB1426800E8CB60 /* InfoPlist.xcstrings in Resources */,
+				AAC0FFEE000000000000A004 /* AppShortcuts.xcstrings in Resources */,
 				5EDFF1E927E7AE4D005BBA3C /* LaunchScreen.storyboard in Resources */,
 				AAB5DC8D30838E87001D2F63 /* Toolbox Pink.icon in Resources */,
 				AAB5DC8E30838E87001D2F63 /* Toolbox Lime.icon in Resources */,
@@ -937,6 +950,8 @@
 				5E9ABFEA2B9CEFD4005448FB /* FaceCountAppEnum.swift in Sources */,
 				5E9ABFEC2B9CF8B0005448FB /* TapIntent.swift in Sources */,
 				5E9ABFD42B9CB840005448FB /* diceWidget.swift in Sources */,
+				B1B7DA102F2A000100C0FFEE /* BirthdayWidget.swift in Sources */,
+				B1B7DA0E2F2A000100C0FFEE /* Birthdays.swift in Sources */,
 				5E9ABFD22B9CB840005448FB /* diceWidgetBundle.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
@@ -955,6 +970,7 @@
 				5EC7B22127D7978100699FD3 /* ContentView.swift in Sources */,
 				5E020C5027EA29D7009871F9 /* DateDifference.swift in Sources */,
 				5E878B702916CCFD0038A5E3 /* Extensions.swift in Sources */,
+				B1B7DA0D2F2A000100C0FFEE /* Birthdays.swift in Sources */,
 				AAC839962F151FDD00DA8C4B /* Distance.swift in Sources */,
 				AAC8399E2F151FDD00DA8C4B /* FullscreenCamera.swift in Sources */,
 				AAC1BE012F9A000000E5A1C0 /* IperfClient.swift in Sources */,
@@ -963,6 +979,7 @@
 				AAC1BE072F9A000000E5A1C0 /* IperfSocket.swift in Sources */,
 				AAC1BE092F9A000000E5A1C0 /* NetworkSpeedTest.swift in Sources */,
 				AAC1BE0B2F9A000000E5A1C0 /* NetworkSpeedTestModel.swift in Sources */,
+				B1B7DA0A2F2A000100C0FFEE /* BirthdayBuddy.swift in Sources */,
 				5EF8C35F2A88665D0089BCA3 /* LAN Scanner.swift in Sources */,
 				5E878B722916CD4F0038A5E3 /* InfoView.swift in Sources */,
 				AAB5DCAB30838E87001D2F63 /* PermissionsView.swift in Sources */,
@@ -979,6 +996,7 @@
 				5EB7897727F9CCA900F07140 /* QRGenerator.swift in Sources */,
 				5E98DE6F2BFC9CED00B459A8 /* WOL.swift in Sources */,
 				5E5C62082916654F004F44CC /* Ping.swift in Sources */,
+				5E7A0C012F0A000100A1B2C3 /* Traceroute.swift in Sources */,
 				5EE65DEA2A8572A80061120B /* BarcodeDetail.swift in Sources */,
 				5E74427229B3787D00F43CB4 /* Controller.swift in Sources */,
 				5E1DB0F22C0225CF00D59AAD /* Decibel Meter.swift in Sources */,
@@ -986,6 +1004,7 @@
 				5E020C4F27EA29D7009871F9 /* RomanConverter.swift in Sources */,
 				5ED81C4A27E36ED500FC42E8 /* Dice.swift in Sources */,
 				5E98DE6B2BFC9BE600B459A8 /* Wake On Lan.swift in Sources */,
+				AAC0FFEE000000000000A002 /* Wake On Lan Intents.swift in Sources */,
 				5EDFF1E627E76D34005BBA3C /* LiveClock.swift in Sources */,
 				5E1DB0F42C02275000D59AAD /* Metronome.swift in Sources */,
 				5ED81C4C27E372E700FC42E8 /* DomainResolver.swift in Sources */,
@@ -1104,6 +1123,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = diceWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = diceWidget;
+				INFOPLIST_KEY_NSContactsUsageDescription = "Toolbox reads the birthdays in your contacts to show them in Birthday Buddy and remind you of them";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1137,6 +1157,7 @@
 				GENERATE_INFOPLIST_FILE = YES;
 				INFOPLIST_FILE = diceWidget/Info.plist;
 				INFOPLIST_KEY_CFBundleDisplayName = diceWidget;
+				INFOPLIST_KEY_NSContactsUsageDescription = "Toolbox reads the birthdays in your contacts to show them in Birthday Buddy and remind you of them";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				IPHONEOS_DEPLOYMENT_TARGET = 17.4;
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -1295,6 +1316,7 @@
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Toolbox needs access to the camera to read barcodes, to show the camera full screen and on a connected display, and to show scrolling text on the back display.";
+				INFOPLIST_KEY_NSContactsUsageDescription = "Toolbox reads the birthdays in your contacts to show them in Birthday Buddy and remind you of them";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Toolbox needs access to your local network for the LAN Scanner, Ping, Wake On Lan and Network Speed Test";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Toolbox uses your location to calculate your GPS coordinates and speed";
 				INFOPLIST_KEY_NSLocationAlwaysUsageDescription = "Toolbox uses your location to calculate your GPS coordinates and speed";
@@ -1339,6 +1361,7 @@
 				INFOPLIST_KEY_ITSAppUsesNonExemptEncryption = NO;
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSCameraUsageDescription = "Toolbox needs access to the camera to read barcodes, to show the camera full screen and on a connected display, and to show scrolling text on the back display.";
+				INFOPLIST_KEY_NSContactsUsageDescription = "Toolbox reads the birthdays in your contacts to show them in Birthday Buddy and remind you of them";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Toolbox needs access to your local network for the LAN Scanner, Ping, Wake On Lan and Network Speed Test";
 				INFOPLIST_KEY_NSLocationAlwaysAndWhenInUseUsageDescription = "Toolbox uses your location to calculate your GPS coordinates and speed";
 				INFOPLIST_KEY_NSLocationAlwaysUsageDescription = "Toolbox uses your location to calculate your GPS coordinates and speed";
@@ -1574,14 +1597,6 @@
 				kind = branch;
 			};
 		};
-		5E98DE672BFC9AA900B459A8 /* XCRemoteSwiftPackageReference "MarqueeText" */ = {
-			isa = XCRemoteSwiftPackageReference;
-			repositoryURL = "https://github.com/siveryt/MarqueeText";
-			requirement = {
-				branch = master;
-				kind = branch;
-			};
-		};
 		5EB6030428B22C1B00133561 /* XCRemoteSwiftPackageReference "ToastSwiftUI" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/huynguyencong/ToastSwiftUI.git";
@@ -1630,15 +1645,6 @@
 			isa = XCSwiftPackageProductDependency;
 			package = 5E5C620929166566004F44CC /* XCRemoteSwiftPackageReference "SwiftyPing" */;
 			productName = SwiftyPing;
-		};
-		5E98DE652BFC9A7F00B459A8 /* MarqueeText */ = {
-			isa = XCSwiftPackageProductDependency;
-			productName = MarqueeText;
-		};
-		5E98DE682BFC9AA900B459A8 /* MarqueeText */ = {
-			isa = XCSwiftPackageProductDependency;
-			package = 5E98DE672BFC9AA900B459A8 /* XCRemoteSwiftPackageReference "MarqueeText" */;
-			productName = MarqueeText;
 		};
 		5EB6030528B22C1B00133561 /* ToastSwiftUI */ = {
 			isa = XCSwiftPackageProductDependency;
