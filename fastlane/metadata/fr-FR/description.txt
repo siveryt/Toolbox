@@ -9,7 +9,7 @@ OUTILS
 • Scanner de codes-barres – avec l’historique de vos codes scannés
 • Sélecteur de couleur – avec codes HEX et RVB
 • Calculateur d’IMC
-• Outils réseau : Adresse IP, Résolution de domaine, Ping, Scanner LAN et Wake On Lan
+• Outils réseau : Adresse IP, Résolution de domaine, Ping, Scanner LAN, Vitesse du réseau et Wake On Lan
 • Position : Coordonnées (décimales, DMS et Maidenhead), Vitesse et Distance
 • Son : Métronome et Sonomètre
 • Lampe stroboscopique, Texte défilant et Installateur de polices

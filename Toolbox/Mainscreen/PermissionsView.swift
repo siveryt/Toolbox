@@ -46,8 +46,8 @@ struct permissions: View {
                 symbol: "network",
                 color: .green,
                 status: nil,
-                reason: NSLocalizedString("To find devices on your network and to wake them up.", comment: "Permission reason"),
-                tools: ["LAN Scanner", "Wake On Lan"]
+                reason: NSLocalizedString("To find devices on your network, to wake them up and to measure the speed between them.", comment: "Permission reason"),
+                tools: ["LAN Scanner", "Wake On Lan", "Network Speed Test"]
             )
 
             Section {

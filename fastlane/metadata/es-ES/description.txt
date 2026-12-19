@@ -9,7 +9,7 @@ HERRAMIENTAS
 • Escáner de códigos de barras: con historial de los códigos escaneados
 • Selector de color: con códigos HEX y RGB
 • Calculadora de IMC
-• Herramientas de red: Comprobador de IP, Resolver dominio, Ping, Escáner de LAN y Wake On Lan
+• Herramientas de red: Comprobador de IP, Resolver dominio, Ping, Escáner de LAN, Velocidad de red y Wake On Lan
 • Ubicación: Coordenadas (decimales, GMS y Maidenhead), Velocidad y Distancia
 • Sonido: Metrónomo y Decibelímetro
 • Linterna estroboscópica, Texto en movimiento e Instalador de tipos de letra

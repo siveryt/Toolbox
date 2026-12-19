@@ -9,7 +9,7 @@ FERRAMENTAS
 • Leitor de código de barras – com histórico dos códigos escaneados
 • Seletor de cores – com códigos HEX e RGB
 • Calculadora de IMC
-• Ferramentas de rede: Verificador de IP, Resolvedor de domínio, Ping, Scanner de LAN e Wake On LAN
+• Ferramentas de rede: Verificador de IP, Resolvedor de domínio, Ping, Scanner de LAN, Velocidade da rede e Wake On LAN
 • Localização: Coordenadas (decimal, GMS e Maidenhead), Velocidade e Distância
 • Som: Metrônomo e Decibelímetro
 • Lanterna pulsante, Texto rolante e Instalador de fontes

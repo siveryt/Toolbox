@@ -172,49 +172,49 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toolbox benötigt Zugriff auf dein lokales Netzwerk für den LAN Scanner, Ping und Wake On Lan"
+            "value" : "Toolbox benötigt Zugriff auf dein lokales Netzwerk für den LAN Scanner, Ping, Wake On Lan und Netzwerk-Geschwindigkeit"
           }
         },
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "Toolbox needs access to your local network for the LAN Scanner, Ping and Wake On Lan"
+            "value" : "Toolbox needs access to your local network for the LAN Scanner, Ping, Wake On Lan and Network Speed Test"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toolbox necesita acceder a tu red local para el escáner de LAN, Ping y Wake On Lan."
+            "value" : "Toolbox necesita acceder a tu red local para el escáner de LAN, Ping, Wake On Lan y Velocidad de red."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toolbox a besoin d’accéder à votre réseau local pour le scanner LAN, Ping et Wake On Lan."
+            "value" : "Toolbox a besoin d’accéder à votre réseau local pour le scanner LAN, Ping, Wake On Lan et Vitesse du réseau."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toolbox heeft toegang tot je lokale netwerk nodig voor de LAN-scanner, Ping en Wake On Lan"
+            "value" : "Toolbox heeft toegang tot je lokale netwerk nodig voor de LAN-scanner, Ping, Wake On Lan en Netwerksnelheid"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toolbox potrzebuje dostępu do sieci lokalnej dla LAN Scannera, Pingu i Wake On Lan"
+            "value" : "Toolbox potrzebuje dostępu do sieci lokalnej dla LAN Scannera, Pingu, Wake On Lan i Prędkości sieci"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Toolbox precisa acessar sua rede local para o Scanner de LAN, o Ping e o Wake On Lan"
+            "value" : "O Toolbox precisa acessar sua rede local para o Scanner de LAN, o Ping, o Wake On Lan e a Velocidade da rede"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Toolbox behöver åtkomst till ditt lokala nätverk för LAN-skannern, Ping och Wake On Lan"
+            "value" : "Toolbox behöver åtkomst till ditt lokala nätverk för LAN-skannern, Ping, Wake On Lan och Nätverkshastighet"
           }
         }
       }

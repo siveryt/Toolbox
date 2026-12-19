@@ -9,7 +9,7 @@ TOOLS
 • Barcode Scanner – mit Verlauf deiner gescannten Codes
 • Farbwähler – mit HEX- und RGB-Codes
 • BMI-Rechner
-• Netzwerk-Tools: IP-Adresse, Domain auflösen, Ping, LAN Scanner und Wake On Lan
+• Netzwerk-Tools: IP-Adresse, Domain auflösen, Ping, LAN Scanner, Netzwerk-Geschwindigkeit und Wake On Lan
 • Standort: Koordinaten (dezimal, DMS und Maidenhead), Geschwindigkeit und Entfernung
 • Ton: Metronom und Dezibelmesser
 • Stroboskop, Lauftext und Fonts Installieren

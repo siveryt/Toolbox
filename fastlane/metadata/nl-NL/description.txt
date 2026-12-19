@@ -9,7 +9,7 @@ TOOLS
 • Streepjescodescanner – met een overzicht van je gescande codes
 • Kleurkiezer – met HEX- en RGB-codes
 • BMI-calculator
-• Netwerktools: IP-checker, Domeinresolver, Ping, LAN-scanner en Wake On Lan
+• Netwerktools: IP-checker, Domeinresolver, Ping, LAN-scanner, Netwerksnelheid en Wake On Lan
 • Locatie: Coördinaten (decimaal, DMS en Maidenhead), Snelheid en Afstand
 • Geluid: Metronoom en Decibelmeter
 • Pulserende zaklamp, Lichtkrant en Lettertype-installatie
