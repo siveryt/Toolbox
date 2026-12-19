@@ -16,3 +16,5 @@
 /* Privacy - Location When In Use Usage Description */
 "NSLocationWhenInUseUsageDescription" = "Toolbox benutzt deinen Standort um deine GPS Koordinaten und deine Geschwindigkeit zu berechnen";
 
+/* Privacy - Local Network Usage Description */
+"NSLocalNetworkUsageDescription" = "Toolbox braucht Zugriff auf das lokale Netzwerk, um Geräte darin anzupingen und zu finden.";

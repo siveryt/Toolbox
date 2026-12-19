@@ -59,8 +59,6 @@ struct LAN_Scanner: View {
                                 detailSheet = true}, label: {VStack(alignment: .leading) {
                                 Text(device.ipAddress)
                                     .font(.body)
-                                Text(device.mac)
-                                    .font(.caption)
                             }})
                             .tint(.primary)
 
@@ -117,12 +115,6 @@ struct LANDetail: View {
                         KeyValueProperty(content: device.ipAddress, propertyName: NSLocalizedString("hostname", comment: "LAN Scanner"))
                             .environment(\.copyToast, $isPresentingToast)
                     }
-                    KeyValueProperty(content: device.mac, propertyName: NSLocalizedString("mac", comment: "LAN Scanner"))
-                        .environment(\.copyToast, $isPresentingToast)
-                    if(device.brand != ""){
-                        KeyValueProperty(content: device.brand, propertyName: NSLocalizedString("brand", comment: "LAN Scanner"))
-                            .environment(\.copyToast, $isPresentingToast)
-                    }
                     
 //                        .frame(width: 200, height: 300)
                 }
@@ -131,8 +123,7 @@ struct LANDetail: View {
             }
             .navigationBarTitle(device.ipAddress)
             .navigationBarItems(trailing: Button("Done") {
-                // Todo: handle back
-//                self.showingSheet?.wrappedValue = false
+                self.showingSheet?.wrappedValue = false
             })
             .navigationBarTitleDisplayMode(.inline)
         }
