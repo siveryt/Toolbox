@@ -99,6 +99,15 @@ struct QRGenerator: View {
     @State var mailReceiver = ""
     @State var mailSubject = ""
     @State var isShareSheet = false
+    @State private var isFullscreen = false
+    /// Height between the navigation bar and the bottom of the screen, not reduced by the keyboard.
+    @State private var visibleHeight: CGFloat = 0
+    
+    /// Keeps the whole code visible at once in landscape, on iPad and on iPhone Duo.
+    private var maxCodeHeight: CGFloat? {
+        // Leaves room for the padding of the form row
+        visibleHeight > 0 ? max(visibleHeight - 48, 120) : nil
+    }
     
     var body: some View {
         Form {
@@ -166,13 +175,18 @@ struct QRGenerator: View {
             }
 
             if let payload, let image = generateQRCode(from: payload) {
-                Image(uiImage: image)
-                    .interpolation(.none)
-                    .resizable()
-                    .scaledToFit()
-                    .onTapGesture {
-                        shareFromView(shareItem: [image])
-                    }
+                Button {
+                    isFullscreen = true
+                } label: {
+                    Image(uiImage: image)
+                        .interpolation(.none)
+                        .resizable()
+                        .scaledToFit()
+                        .frame(maxWidth: .infinity, maxHeight: maxCodeHeight)
+                        .contentShape(Rectangle())
+                }
+                .buttonStyle(.plain)
+                .accessibilityLabel(NSLocalizedString("Show QR code full screen", comment: "QR-Code Generator: VoiceOver label of the QR code, tapping it shows it full screen"))
             } else if payload == nil {
                 ContentUnavailableView {
                     Label(NSLocalizedString("No QR Code Yet", comment: "QR-Code Generator: title shown instead of the QR code while the required fields are empty"), systemImage: "qrcode")
@@ -185,6 +199,16 @@ struct QRGenerator: View {
                 } description: {
                     Text(NSLocalizedString("A QR code can't hold this much. Shorten the content to create one.", comment: "QR-Code Generator: explanation shown instead of the QR code when the content doesn't fit into one"))
                 }
+            }
+        }
+        .background {
+            Color.clear
+                .onGeometryChange(for: CGFloat.self) { $0.size.height } action: { visibleHeight = $0 }
+                .ignoresSafeArea(.keyboard)
+        }
+        .fullScreenCover(isPresented: $isFullscreen) {
+            if let payload, let image = generateQRCode(from: payload) {
+                FullscreenQRCode(image: image)
             }
         }
         .toolbar {
@@ -203,7 +227,33 @@ struct QRGenerator: View {
     }
 }
 
-                      
+/// The QR code as large as the screen allows; a tap anywhere closes it.
+private struct FullscreenQRCode: View {
+    let image: UIImage
+    @Environment(\.dismiss) private var dismiss
+    
+    var body: some View {
+        Button {
+            dismiss()
+        } label: {
+            Image(uiImage: image)
+                .interpolation(.none)
+                .resizable()
+                .scaledToFit()
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .keyboardShortcut(.cancelAction)
+        .accessibilityLabel(NSLocalizedString("Close full screen QR code", comment: "QR-Code Generator: VoiceOver label of the full screen QR code, tapping it closes the full screen view"))
+        // The space of the form's keyboard can stay reserved here after it is gone
+        .ignoresSafeArea(.keyboard)
+        // Scanners need the bright margin around the code, also in dark mode
+        .background(Color.white.ignoresSafeArea())
+        .statusBarHidden()
+    }
+}
+
 struct QRGenerator_Previews: PreviewProvider {
     static var previews: some View {
         QRGenerator()
