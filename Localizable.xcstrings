@@ -1738,6 +1738,53 @@
         }
       }
     },
+    "Close full screen QR code" : {
+      "comment" : "QR-Code Generator: VoiceOver label of the full screen QR code, tapping it closes the full screen view",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR-Code im Vollbild schließen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerrar el código QR a pantalla completa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fermer le QR code en plein écran"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR-code op volledig scherm sluiten"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zamknij kod QR na pełnym ekranie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Fechar o QR code em tela cheia"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Stäng QR-koden i helskärm"
+          }
+        }
+      }
+    },
     "CMYK" : {
       "comment" : "Color Picker tool: label for the color code as cyan, magenta, yellow, key (black) percentages",
       "localizations" : {
@@ -5400,6 +5447,53 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Server: %@"
+          }
+        }
+      }
+    },
+    "Show QR code full screen" : {
+      "comment" : "QR-Code Generator: VoiceOver label of the QR code, tapping it shows it full screen",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR-Code im Vollbild anzeigen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar el código QR a pantalla completa"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Afficher le QR code en plein écran"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "QR-code op volledig scherm tonen"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pokaż kod QR na pełnym ekranie"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Mostrar o QR code em tela cheia"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Visa QR-koden i helskärm"
           }
         }
       }
